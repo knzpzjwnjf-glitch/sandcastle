@@ -1,7 +1,8 @@
 # Locandina — "Battesimo dell'Acqua"
 
-Dimostrazione dei Palombari della Marina Militare al Campus Estivo
-PoolTeam La Spezia ASD — lunedì 31 agosto 2026, ore 10:30.
+Dimostrazione dei Palombari della Marina Militare per il Campus Estivo
+PoolTeam La Spezia ASD — lunedì 31 agosto 2026, ore 10:30,
+presso la piscina del Circolo Sottufficiali Marina Militare di La Spezia.
 
 ## File pronti (`out/`)
 
@@ -15,7 +16,7 @@ PoolTeam La Spezia ASD — lunedì 31 agosto 2026, ore 10:30.
 
 Due campi sono lasciati come segnaposto puntinato:
 
-1. l'**indirizzo** della piscina, nella fascia "DOVE";
+1. l'**indirizzo** del Circolo, nella fascia "DOVE";
 2. i contatti per **"INFO E ADESIONI"**, nella fascia gialla in fondo.
 
 ## Come modificare

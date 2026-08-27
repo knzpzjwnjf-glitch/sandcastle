@@ -16,7 +16,7 @@ PoolTeam La Spezia ASD — lunedì 31 agosto 2026, ore 10:30.
 Due campi sono lasciati come segnaposto puntinato:
 
 1. l'**indirizzo** della piscina, nella fascia "DOVE";
-2. i contatti per **"info e adesioni"**, nella fascia gialla in fondo.
+2. i contatti per **"INFO E ADESIONI"**, nella fascia gialla in fondo.
 
 ## Come modificare
 
@@ -50,4 +50,7 @@ img/             foto ritagliate e logo scontornato
   non utilizzabile in stampa. Se il reparto fornisce il file ufficiale,
   sostituire `emblem.svg`.
 - Il logo del Campus è stato scontornato dal fondo bianco (`img/logo_campus.png`).
-- Font: Big Shoulders Display, Archivo, Special Elite (Open Font License).
+- Font: Big Shoulders Display (titoli) e Archivo (tutto il resto),
+  entrambi Open Font License. Il corpo del testo nella metà bassa è
+  dimensionato per essere letto senza ingrandire: minimo 21 px in tela,
+  cioè circa 15 pt su A3.

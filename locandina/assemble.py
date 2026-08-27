@@ -41,20 +41,15 @@ sagola = f'''<svg {S}>
 </svg>'''
 
 items = [
-    ("01", elmo, "ELMO DA<br>PALOMBARO",
-     "Il casco rigido che permette di respirare e parlare sott'acqua."),
-    ("02", bombole, "AUTORESPIRATORE",
-     "Le bombole che il palombaro porta con sé durante l'immersione."),
-    ("03", ombelicale, "OMBELICALE",
-     "Il fascio di cavi che dalla superficie porta aria, luce e voce."),
-    ("04", sagola, "SAGOLA DI<br>SICUREZZA",
-     "Il collegamento diretto con la squadra che resta in superficie."),
+    ("01", elmo,       "ELMO DA PALOMBARO"),
+    ("02", bombole,    "AUTORESPIRATORE"),
+    ("03", ombelicale, "OMBELICALE"),
+    ("04", sagola,     "SAGOLA DI SICUREZZA"),
 ]
 
 kit = "\n      ".join(
-    f'<div class="it"><div class="n">{n}</div>{svg}'
-    f'<div class="t">{t}</div><div class="p">{p}</div></div>'
-    for n, svg, t, p in items)
+    f'<div class="it"><div class="n">{n}</div>{svg}<div class="t">{t}</div></div>'
+    for n, svg, t in items)
 
 root = pathlib.Path(__file__).parent
 html = (root / "locandina.html").read_text()

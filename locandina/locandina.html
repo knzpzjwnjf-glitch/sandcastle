@@ -49,12 +49,9 @@ html,body{background:#8f8f8f}
 
 .rule{position:absolute; left:var(--M); right:var(--M); top:172px; height:6px;
   border-top:3px solid var(--navy-800); border-bottom:1px solid var(--navy-800)}
-.stamp{position:absolute; top:164px; left:50%; transform:translateX(-50%);
-  background:var(--paper); padding:0 16px; font-family:'Elite',monospace;
-  font-size:13.5px; letter-spacing:.15em; color:var(--sea); white-space:nowrap}
 
 /* headline */
-.kick{position:absolute; left:var(--M); top:196px; font-weight:800; font-size:15.5px;
+.kick{position:absolute; left:var(--M); top:194px; font-weight:800; font-size:17px;
   letter-spacing:.30em; color:var(--orange)}
 .kick em{font-style:normal; color:var(--sea); padding:0 3px}
 
@@ -84,15 +81,12 @@ h1 .aq{display:inline;
 
 
 /* hero */
-.hero{position:absolute; left:var(--M); top:calc(var(--WL) + 26px); width:1021px; height:366px;
+.hero{position:absolute; left:var(--M); top:calc(var(--WL) + 26px); width:1021px; height:348px;
   z-index:4; overflow:hidden; border:5px solid var(--paper);
   box-shadow:0 18px 44px rgba(0,0,0,.45)}
 .hero img{width:100%; height:100%; object-fit:cover; object-position:52% 42%; display:block}
-.hero .cap{position:absolute; left:0; bottom:0; padding:8px 15px 7px;
-  background:rgba(5,22,42,.82); color:var(--cyan-lt);
-  font-family:'Elite',monospace; font-size:12.5px; letter-spacing:.04em}
-.hero .tag{position:absolute; right:0; top:0; padding:8px 14px; background:var(--orange);
-  color:#fff; font-weight:800; font-size:12.5px; letter-spacing:.22em}
+.hero .tag{position:absolute; right:0; top:0; padding:11px 18px; background:var(--orange);
+  color:#fff; font-weight:800; font-size:17px; letter-spacing:.18em}
 
 /* date card */
 .date{position:absolute; right:var(--M); top:238px; z-index:8; width:330px;
@@ -109,53 +103,44 @@ h1 .aq{display:inline;
   font-weight:800; font-size:26px; letter-spacing:.04em}
 
 /* lead */
-.lead{position:absolute; left:var(--M); top:calc(var(--WL) + 418px); width:660px; z-index:6;
-  color:#D8E7F1; font-size:19px; line-height:1.5}
+.lead{position:absolute; left:var(--M); right:var(--M); top:calc(var(--WL) + 400px); z-index:6;
+  color:#E6F1F8; font-size:28px; line-height:1.42}
 .lead b{color:#fff; font-weight:700}
 .lead .hl{color:var(--yellow); font-weight:700; white-space:nowrap}
 
-/* aim call-out */
-.aim{position:absolute; right:var(--M); top:calc(var(--WL) + 418px); width:322px; z-index:6;
-  border:2px solid rgba(166,223,236,.30); border-left:5px solid var(--yellow);
-  padding:15px 20px 17px}
-.aim .l{font-weight:800; font-size:12.5px; letter-spacing:.26em; color:var(--yellow)}
-.aim p{margin-top:9px; font-size:16px; line-height:1.42; color:#E4F0F7}
-
 /* kit */
-.kit{position:absolute; left:var(--M); right:var(--M); top:calc(var(--WL) + 556px); z-index:6}
-.kit h2{font-weight:800; font-size:15px; letter-spacing:.28em; color:var(--yellow)}
-.kit .sh{margin-top:6px; font-family:'Elite',monospace; font-size:13.5px; color:rgba(166,223,236,.8)}
-.kit .row{margin-top:20px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
-.kit .it{border-top:2px solid rgba(166,223,236,.32); padding-top:12px}
-.kit .n{font-family:'BigShoulders',sans-serif; font-weight:800; font-size:24px;
+.kit{position:absolute; left:var(--M); right:var(--M); top:calc(var(--WL) + 518px); z-index:6}
+.kit h2{font-weight:800; font-size:21px; letter-spacing:.20em; color:var(--yellow)}
+.kit .row{margin-top:26px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+.kit .it{border-top:3px solid rgba(166,223,236,.40); padding-top:16px}
+.kit .n{font-family:'BigShoulders',sans-serif; font-weight:800; font-size:30px;
   color:var(--orange); line-height:1}
-.kit svg{display:block; margin:9px 0 10px; width:72px; height:72px}
-.kit .t{font-weight:800; font-size:14.5px; letter-spacing:.05em; color:#fff; line-height:1.18}
-.kit .p{margin-top:6px; font-size:12.8px; line-height:1.36; color:rgba(210,230,242,.84)}
+.kit svg{display:block; margin:10px 0 15px; width:92px; height:92px}
+.kit .t{font-weight:800; font-size:22px; letter-spacing:.02em; color:#fff; line-height:1.14}
 
 /* venue strip */
-.venue{position:absolute; left:var(--M); right:var(--M); top:1434px; height:130px;
+.venue{position:absolute; left:var(--M); right:var(--M); top:1406px; height:142px;
   z-index:6; overflow:hidden; border:4px solid rgba(244,238,226,.9)}
 .venue img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
   object-position:50% 66%}
 .venue .ov{position:absolute; inset:0;
   background:linear-gradient(94deg, rgba(5,22,42,.94) 0%, rgba(5,22,42,.88) 46%,
              rgba(5,22,42,.30) 72%, rgba(5,22,42,.06) 100%)}
-.venue .tx{position:absolute; left:26px; top:0; bottom:0; display:flex;
+.venue .tx{position:absolute; left:30px; top:0; bottom:0; display:flex;
   flex-direction:column; justify-content:center}
-.venue .lbl{font-weight:800; font-size:13px; letter-spacing:.28em; color:var(--cyan)}
+.venue .lbl{font-weight:800; font-size:16px; letter-spacing:.24em; color:var(--cyan)}
 .venue .big{margin-top:6px; font-family:'BigShoulders',sans-serif; font-weight:800;
-  font-size:44px; line-height:.92; color:#fff}
-.venue .adr{margin-top:9px; font-size:15.5px; color:rgba(214,232,242,.9)}
-.venue .adr i{font-style:normal; color:rgba(166,223,236,.55); letter-spacing:.08em}
+  font-size:50px; line-height:.92; color:#fff}
+.venue .adr{margin-top:11px; font-size:24px; font-weight:500; color:#DCEAF3}
+.venue .adr i{font-style:normal; color:rgba(166,223,236,.72); letter-spacing:.06em}
 
 /* footer */
-.foot{position:absolute; left:0; right:0; bottom:0; height:78px; z-index:7;
+.foot{position:absolute; left:0; right:0; bottom:0; height:88px; z-index:7;
   background:var(--yellow); display:flex; align-items:center;
   justify-content:space-between; padding:0 var(--M)}
-.foot .a{font-weight:800; font-size:15px; letter-spacing:.15em; color:var(--navy-800)}
-.foot .b{font-family:'Elite',monospace; font-size:13.5px; color:#3F4A2C; letter-spacing:.03em}
-.foot .b span{border-bottom:1.5px dotted rgba(10,37,66,.5); padding-bottom:2px}
+.foot .a{font-weight:800; font-size:21px; letter-spacing:.10em; color:var(--navy-800)}
+.foot .b{font-weight:700; font-size:21px; color:#2C3A18; letter-spacing:.02em}
+.foot .b span{border-bottom:2px dotted rgba(10,37,66,.55); padding-bottom:3px}
 </style>
 </head>
 <body>
@@ -175,7 +160,6 @@ h1 .aq{display:inline;
   </div>
 
   <div class="rule"></div>
-  <div class="stamp">· la spezia · lunedì 31 agosto 2026 ·</div>
 
   <div class="kick">CAMPUS ESTIVO<em>/</em>POOLTEAM LA SPEZIA ASD<em>/</em>2026</div>
 
@@ -207,7 +191,6 @@ h1 .aq{display:inline;
   <figure class="hero">
     <img src="img/hero_diver.jpg" alt="Palombaro della Marina Militare">
     <div class="tag">IN IMMERSIONE</div>
-    <figcaption class="cap">Palombaro della Marina Militare — equipaggiamento da lavoro subacqueo</figcaption>
   </figure>
 
   <div class="date">
@@ -219,20 +202,12 @@ h1 .aq{display:inline;
   </div>
 
   <p class="lead">
-    Una mattina per scoprire da vicino il mestiere di chi lavora sott'acqua.
-    I Palombari mostreranno ai ragazzi del Campus le loro <b>principali capacità</b>
-    e alcune delle apparecchiature che usano ogni giorno.
-    Poi tocca a voi: <span class="hl">il battesimo dell'acqua</span>.
+    I Palombari mostreranno ai ragazzi come si lavora sott'acqua e le
+    apparecchiature che usano ogni giorno. Poi, per tutti,
+    <span class="hl">il battesimo dell'acqua</span>.
   </p>
-
-  <div class="aim">
-    <div class="l">L'OBIETTIVO</div>
-    <p>Far conoscere ai ragazzi le principali capacità dei Palombari.</p>
-  </div>
-
   <section class="kit">
     <h2>LE APPARECCHIATURE IN DOTAZIONE</h2>
-    <div class="sh">alcuni degli strumenti che vedrete da vicino durante la dimostrazione</div>
     <div class="row"><!--KIT--></div>
   </section>
 
@@ -242,13 +217,13 @@ h1 .aq{display:inline;
     <div class="tx">
       <div class="lbl">DOVE</div>
       <div class="big">LA PISCINA DEL CAMPUS</div>
-      <div class="adr">PoolTeam La Spezia ASD — <i>indirizzo · · · · · · · · · · · ·</i></div>
+      <div class="adr">PoolTeam La Spezia ASD — <i>indirizzo · · · · · · · · · ·</i></div>
     </div>
   </section>
 
   <div class="foot">
     <div class="a">INIZIATIVA A CARATTERE DIMOSTRATIVO</div>
-    <div class="b">info e adesioni: <span>· · · · · · · · · · · · · · · ·</span></div>
+    <div class="b">INFO E ADESIONI: <span>· · · · · · · · · · · ·</span></div>
   </div>
 
   <div class="vignette"></div>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 445">
+  <defs>
+    <path id="arcTop" d="M 180,240 m -108,0 a 108,108 0 0 1 216,0" fill="none"/>
+    <clipPath id="shieldClip">
+      <path d="M 20,8 H 340 Q 352,8 352,22 V 250 Q 352,340 180,437 Q 8,340 8,250 V 22 Q 8,8 20,8 Z"/>
+    </clipPath>
+    <path id="leaf" d="M0,0 C 8,-11 22,-14 30,-11 C 24,-2 11,5 0,0 Z"/>
+    <g id="branch">
+      <g transform="rotate(20)"><g transform="translate(0,116) rotate(196)"><use href="#leaf"/></g></g>
+      <g transform="rotate(32)"><g transform="translate(0,118) rotate(196)"><use href="#leaf"/></g></g>
+      <g transform="rotate(44)"><g transform="translate(0,119) rotate(196)"><use href="#leaf"/></g></g>
+      <g transform="rotate(56)"><g transform="translate(0,119) rotate(196)"><use href="#leaf"/></g></g>
+      <g transform="rotate(68)"><g transform="translate(0,118) rotate(196)"><use href="#leaf"/></g></g>
+      <g transform="rotate(80)"><g transform="translate(0,116) rotate(196)"><use href="#leaf" transform="scale(.9)"/></g></g>
+    </g>
+  </defs>
+
+  <!-- shield: black rim + charcoal field -->
+  <path d="M 20,8 H 340 Q 352,8 352,22 V 250 Q 352,340 180,437 Q 8,340 8,250 V 22 Q 8,8 20,8 Z" fill="#0C0E11"/>
+  <path d="M 26,18 H 334 Q 342,18 342,28 V 249 Q 342,332 180,423 Q 18,332 18,249 V 28 Q 18,18 26,18 Z" fill="#333A42"/>
+
+  <!-- tricolore band -->
+  <g clip-path="url(#shieldClip)">
+    <rect x="18" y="18" width="108" height="74" fill="#159A46"/>
+    <rect x="126" y="18" width="108" height="74" fill="#F0EFEA"/>
+    <rect x="234" y="18" width="108" height="74" fill="#D42B33"/>
+  </g>
+  <text x="180" y="76" text-anchor="middle" font-family="Archivo, Liberation Sans, sans-serif"
+        font-weight="800" font-size="50" letter-spacing="2" fill="#0C0E11">ITALIA</text>
+
+  <!-- yellow ring -->
+  <circle cx="180" cy="240" r="119" fill="none" stroke="#0C0E11" stroke-width="34"/>
+  <circle cx="180" cy="240" r="119" fill="none" stroke="#F5C518" stroke-width="28"/>
+  <circle cx="180" cy="240" r="103" fill="#454E57"/>
+
+  <text font-family="Archivo, Liberation Sans, sans-serif" font-weight="800" font-size="27"
+        letter-spacing="6.5" fill="#0C0E11">
+    <textPath href="#arcTop" startOffset="50%" text-anchor="middle">PALOMBARI</textPath>
+  </text>
+
+  <!-- ===== elmo da palombaro ===== -->
+  <g transform="translate(180,238)" stroke="#1B2127" stroke-linejoin="round">
+    <!-- corselet -->
+    <path d="M -58,70 C -58,36 -40,26 0,26 C 40,26 58,36 58,70 C 38,79 -38,79 -58,70 Z"
+          fill="#727A82" stroke-width="4"/>
+    <g fill="#1B2127" stroke="none">
+      <circle cx="-46" cy="70" r="3.6"/><circle cx="-31" cy="75" r="3.6"/><circle cx="-15.5" cy="77.4" r="3.6"/>
+      <circle cx="0" cy="78" r="3.6"/><circle cx="15.5" cy="77.4" r="3.6"/><circle cx="31" cy="75" r="3.6"/>
+      <circle cx="46" cy="70" r="3.6"/>
+    </g>
+    <!-- neck ring -->
+    <rect x="-47" y="12" width="94" height="17" rx="7" fill="#8E969E" stroke-width="4"/>
+    <!-- bonnet -->
+    <path d="M -47,14 C -47,-44 -28,-76 0,-76 C 28,-76 47,-44 47,14 Z" fill="#98A0A8" stroke-width="4"/>
+    <!-- side ports -->
+    <ellipse cx="-41" cy="-24" rx="15" ry="21" fill="#5F676F" stroke-width="4"/>
+    <ellipse cx="41" cy="-24" rx="15" ry="21" fill="#5F676F" stroke-width="4"/>
+    <ellipse cx="-41" cy="-24" rx="7" ry="12" fill="#262C33" stroke="none"/>
+    <ellipse cx="41" cy="-24" rx="7" ry="12" fill="#262C33" stroke="none"/>
+    <!-- front port -->
+    <circle cx="0" cy="-20" r="25" fill="#464F58" stroke-width="4.4"/>
+    <circle cx="0" cy="-20" r="16.5" fill="#262C33" stroke="none"/>
+    <path d="M -11,-28 A 14,14 0 0 1 9,-31" fill="none" stroke="#B6BEC6" stroke-width="4" stroke-linecap="round"/>
+    <!-- top valve -->
+    <circle cx="0" cy="-62" r="8" fill="#5F676F" stroke-width="3.4"/>
+    <!-- lateral rivets on bonnet -->
+    <g fill="#1B2127" stroke="none">
+      <circle cx="-24" cy="-58" r="3"/><circle cx="24" cy="-58" r="3"/>
+    </g>
+  </g>
+
+  <!-- ===== corona d'alloro ===== -->
+  <g fill="#2FA84F" stroke="#0C0E11" stroke-width="2" stroke-linejoin="round"
+     transform="translate(180,240)">
+    <use href="#branch"/>
+    <g transform="scale(-1,1)"><use href="#branch"/></g>
+    <g fill="none" stroke="#2FA84F" stroke-width="6" stroke-linecap="round">
+      <path d="M -20,126 L 20,113"/><path d="M 20,126 L -20,113"/>
+    </g>
+  </g>
+</svg>

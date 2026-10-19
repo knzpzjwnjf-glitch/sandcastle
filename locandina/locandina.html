@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Battesimo dell'Acqua — Palombari della Marina Militare</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --navy-900:#05162A; --navy-800:#0A2542; --navy-700:#10395F;
+  --sea:#1A6FA8;      --cyan:#5DC2DA;     --cyan-lt:#A6DFEC;
+  --yellow:#F5C518;   --orange:#EE6C1F;
+  --paper:#F4EEE2;    --ink:#0E1720;
+  --W:1169px; --H:1653px; --M:74px; --WL:600px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#8f8f8f}
+@media print{html,body{background:#F5C518}}  /* hairline safety at the trim edge */
+.poster{position:relative; width:var(--W); height:var(--H); overflow:hidden;
+  background:var(--paper); color:var(--ink);
+  font-family:'Archivo',system-ui,sans-serif; font-synthesis:none;
+  -webkit-font-smoothing:antialiased;}
+
+/* textures */
+.grain{position:absolute; inset:0; z-index:60; pointer-events:none; opacity:.12;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");}
+.vignette{position:absolute; inset:0; z-index:59; pointer-events:none;
+  background:radial-gradient(132% 96% at 50% 32%, transparent 56%, rgba(20,14,4,.15) 100%);}
+
+/* corner brackets */
+.crn{position:absolute; width:24px; height:24px; z-index:55; opacity:.4}
+.crn i{position:absolute; background:var(--navy-800)}
+.crn i.h{width:24px;height:2px} .crn i.v{width:2px;height:24px}
+.tl{top:28px;left:28px}  .tl i.h{top:0}                .tl i.v{top:0}
+.tr{top:28px;right:28px} .tr i.h{top:0;right:0}        .tr i.v{top:0;right:0}
+.bl{bottom:28px;left:28px}  .bl i.h{bottom:0}          .bl i.v{bottom:0}
+.br{bottom:28px;right:28px} .br i.h{bottom:0;right:0}  .br i.v{bottom:0;right:0}
+
+/* header */
+.head{position:absolute; left:var(--M); right:var(--M); top:50px; height:108px;
+  display:flex; align-items:center; justify-content:space-between}
+.head img.camp{height:108px; width:auto; display:block}
+.mm{display:flex; align-items:center; gap:17px}
+.mm .txt{text-align:right; line-height:1}
+.mm .txt b{display:block; font-weight:800; font-size:20px; letter-spacing:.20em; color:var(--navy-800)}
+.mm .txt span{display:block; margin-top:6px; font-weight:600; font-size:12.5px;
+  letter-spacing:.25em; color:var(--sea)}
+.mm svg{height:110px; width:auto; display:block}
+
+.rule{position:absolute; left:var(--M); right:var(--M); top:172px; height:6px;
+  border-top:3px solid var(--navy-800); border-bottom:1px solid var(--navy-800)}
+
+/* headline */
+.kick{position:absolute; left:var(--M); top:194px; font-weight:800; font-size:17px;
+  letter-spacing:.30em; color:var(--orange)}
+.kick em{font-style:normal; color:var(--sea); padding:0 3px}
+
+h1{position:absolute; left:var(--M); top:218px; font-family:'BigShoulders',sans-serif;
+  font-weight:800; line-height:.80; color:var(--navy-800)}
+h1 span.l1,h1 span.l2{display:block; font-size:160px}
+h1 .l2{margin-top:4px}
+h1 .aq{display:inline;
+  background-image:url("img/water_texture.jpg");
+  background-size:132% auto; background-position:46% 58%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  -webkit-text-stroke:3px var(--navy-800); paint-order:stroke fill}
+
+
+.sub{position:absolute; left:var(--M); top:492px}
+.sub .bar{width:104px; height:6px; background:var(--orange); margin-bottom:13px}
+.sub p{font-weight:700; font-size:29px; line-height:1.1; color:var(--navy-700)}
+.sub p b{color:var(--navy-800)}
+
+/* water */
+.water{position:absolute; left:0; right:0; top:var(--WL); bottom:0;
+  background:linear-gradient(177deg,var(--navy-800) 0%,var(--navy-800) 22%,var(--navy-900) 100%)}
+.water::after{content:""; position:absolute; inset:0;
+  background-image:radial-gradient(circle at 50% 50%, rgba(166,223,236,.085) 1px, transparent 1.4px);
+  background-size:7px 7px}
+.wave{position:absolute; left:0; top:calc(var(--WL) - 58px); width:var(--W); height:62px; z-index:2}
+
+
+/* hero */
+.hero{position:absolute; left:var(--M); top:calc(var(--WL) + 26px); width:1021px; height:334px;
+  z-index:4; overflow:hidden; border:5px solid var(--paper);
+  box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.hero img{width:100%; height:100%; object-fit:cover; object-position:52% 42%; display:block}
+.hero .tag{position:absolute; right:0; top:0; padding:11px 18px; background:var(--orange);
+  color:#fff; font-weight:800; font-size:17px; letter-spacing:.18em}
+
+/* date card */
+.date{position:absolute; right:var(--M); top:238px; z-index:8; width:330px;
+  background:var(--yellow); color:var(--navy-800); padding:20px 26px 22px;
+  transform:rotate(-1.4deg); box-shadow:0 14px 32px rgba(10,37,66,.22)}
+.date::before{content:""; position:absolute; inset:7px; border:1.5px solid rgba(10,37,66,.30)}
+.date .top{display:flex; align-items:center; gap:18px}
+.date .d{font-family:'BigShoulders',sans-serif; font-weight:900; font-size:120px;
+  line-height:.78; letter-spacing:-.02em}
+.date .w{font-weight:800; font-size:16px; letter-spacing:.22em}
+.date .m{font-family:'BigShoulders',sans-serif; font-weight:800; font-size:52px;
+  line-height:.9; margin-top:3px}
+.date .h{margin-top:14px; padding-top:12px; border-top:3px solid var(--navy-800);
+  font-weight:800; font-size:26px; letter-spacing:.04em}
+
+/* lead */
+.lead{position:absolute; left:var(--M); right:var(--M); top:calc(var(--WL) + 388px); z-index:6;
+  color:#E6F1F8; font-size:28px; line-height:1.42}
+.lead b{color:#fff; font-weight:700}
+.lead .hl{color:var(--yellow); font-weight:700; white-space:nowrap}
+
+/* kit */
+.kit{position:absolute; left:var(--M); right:var(--M); top:calc(var(--WL) + 506px); z-index:6}
+.kit h2{font-weight:800; font-size:21px; letter-spacing:.20em; color:var(--yellow)}
+.kit .row{margin-top:26px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+.kit .it{border-top:3px solid rgba(166,223,236,.40); padding-top:16px}
+.kit .n{font-family:'BigShoulders',sans-serif; font-weight:800; font-size:30px;
+  color:var(--orange); line-height:1}
+.kit svg{display:block; margin:10px 0 14px; width:88px; height:88px}
+.kit .t{font-weight:800; font-size:22px; letter-spacing:.02em; color:#fff; line-height:1.14}
+
+/* venue strip */
+.venue{position:absolute; left:var(--M); right:var(--M); top:1388px; height:160px;
+  z-index:6; overflow:hidden; border:4px solid rgba(244,238,226,.9)}
+.venue img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  object-position:50% 66%}
+.venue .ov{position:absolute; inset:0;
+  background:linear-gradient(94deg, rgba(5,22,42,.94) 0%, rgba(5,22,42,.90) 56%,
+             rgba(5,22,42,.34) 78%, rgba(5,22,42,.06) 100%)}
+.venue .tx{position:absolute; left:30px; top:0; bottom:0; display:flex;
+  flex-direction:column; justify-content:center}
+.venue .lbl{font-weight:800; font-size:16px; letter-spacing:.24em; color:var(--cyan)}
+.venue .big{margin-top:6px; font-family:'BigShoulders',sans-serif; font-weight:800;
+  font-size:45px; line-height:.94; color:#fff}
+.venue .adr{margin-top:12px; font-size:23px; font-weight:500; color:#DCEAF3}
+.venue .adr i{font-style:normal; color:rgba(166,223,236,.72); letter-spacing:.06em}
+
+/* footer */
+.foot{position:absolute; left:0; right:0; bottom:0; height:88px; z-index:7;
+  background:var(--yellow); display:flex; align-items:center;
+  justify-content:center; padding:0 var(--M)}
+.foot .a{font-weight:800; font-size:22px; letter-spacing:.14em; color:var(--navy-800)}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="crn tl"><i class="h"></i><i class="v"></i></div>
+  <div class="crn tr"><i class="h"></i><i class="v"></i></div>
+  <div class="crn bl"><i class="h"></i><i class="v"></i></div>
+  <div class="crn br"><i class="h"></i><i class="v"></i></div>
+
+  <div class="head">
+    <img class="camp" src="img/logo_campus.png" alt="PoolTeam La Spezia ASD">
+    <div class="mm">
+      <div class="txt"><b>PALOMBARI</b><span>MARINA MILITARE</span></div>
+      <!--EMBLEM-->
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="kick">CAMPUS ESTIVO<em>/</em>POOLTEAM LA SPEZIA ASD<em>/</em>2026</div>
+
+  <h1>
+    <span class="l1">BATTESIMO</span>
+    <span class="l2">DELL<span class="aq">'ACQUA</span></span>
+  </h1>
+
+  <div class="sub">
+    <div class="bar"></div>
+    <p>Dimostrazione dei <b>Palombari della Marina&nbsp;Militare</b></p>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1169 62" preserveAspectRatio="none">
+    <path d="M0,62 V36 C 96,13 196,11 306,28 C 424,47 524,49 644,26 C 762,4 882,6 1002,27
+             C 1072,40 1122,42 1169,34 V62 Z" fill="#0A2542"/>
+    <path d="M0,32 C 96,9 196,7 306,24 C 424,43 524,45 644,22 C 762,0 882,2 1002,23
+             C 1072,36 1122,38 1169,30" fill="none" stroke="#5DC2DA" stroke-width="2.6"
+             opacity=".6" stroke-linecap="round"/>
+    <g fill="#A6DFEC" opacity=".48">
+      <circle cx="188" cy="18" r="3.2"/><circle cx="214" cy="9" r="1.9"/>
+      <circle cx="726" cy="12" r="2.8"/><circle cx="752" cy="5" r="1.7"/>
+      <circle cx="946" cy="15" r="2.2"/>
+    </g>
+  </svg>
+
+  <div class="water"></div>
+
+  <figure class="hero">
+    <img src="img/hero_diver.jpg" alt="Palombaro della Marina Militare">
+    <div class="tag">IN IMMERSIONE</div>
+  </figure>
+
+  <div class="date">
+    <div class="top">
+      <div class="d">31</div>
+      <div class="c"><div class="w">LUNEDÌ</div><div class="m">AGOSTO</div></div>
+    </div>
+    <div class="h">ORE 10:30</div>
+  </div>
+
+  <p class="lead">
+    I Palombari mostreranno ai ragazzi come si lavora sott'acqua e le
+    apparecchiature che usano ogni giorno. Poi, per tutti,
+    <span class="hl">il battesimo dell'acqua</span>.
+  </p>
+  <section class="kit">
+    <h2>LE APPARECCHIATURE IN DOTAZIONE</h2>
+    <div class="row"><!--KIT--></div>
+  </section>
+
+  <section class="venue">
+    <img src="img/pool_strip.jpg" alt="La piscina del Campus">
+    <div class="ov"></div>
+    <div class="tx">
+      <div class="lbl">DOVE</div>
+      <div class="big">CIRCOLO SOTTUFFICIALI<br>MARINA MILITARE</div>
+      <div class="adr">Piscina del Circolo · La Spezia — <i>indirizzo · · · · · · · ·</i></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="a">INIZIATIVA A CARATTERE DIMOSTRATIVO</div>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+</body>
+</html>

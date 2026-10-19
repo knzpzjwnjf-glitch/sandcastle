@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Cani da Salvataggio — Scuola Italiana Cani Salvataggio</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --navy-900:#05162A; --navy-800:#0A2542; --navy-700:#10395F;
+  --sea:#1A6FA8;      --cyan:#5DC2DA;     --cyan-lt:#A6DFEC;
+  --red:#DF2028;      --red-dk:#B4141C;
+  --yellow:#EFD64A;   --yellow-dk:#D9BC22;
+  --paper:#F4EEE2;    --ink:#0E1720;
+  --W:1169px; --H:1653px; --M:74px; --WL:600px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#8f8f8f}
+@media print{html,body{background:#EFD64A}}  /* hairline safety at the trim edge */
+.poster{position:relative; width:var(--W); height:var(--H); overflow:hidden;
+  background:var(--paper); color:var(--ink);
+  font-family:'Archivo',system-ui,sans-serif; font-synthesis:none;
+  -webkit-font-smoothing:antialiased;}
+
+/* textures */
+.grain{position:absolute; inset:0; z-index:60; pointer-events:none; opacity:.12;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");}
+.vignette{position:absolute; inset:0; z-index:59; pointer-events:none;
+  background:radial-gradient(132% 96% at 50% 32%, transparent 56%, rgba(20,14,4,.15) 100%);}
+
+/* corner brackets */
+.crn{position:absolute; width:24px; height:24px; z-index:55; opacity:.4}
+.crn i{position:absolute; background:var(--navy-800)}
+.crn i.h{width:24px;height:2px} .crn i.v{width:2px;height:24px}
+.tl{top:28px;left:28px}  .tl i.h{top:0}                .tl i.v{top:0}
+.tr{top:28px;right:28px} .tr i.h{top:0;right:0}        .tr i.v{top:0;right:0}
+.bl{bottom:28px;left:28px}  .bl i.h{bottom:0}          .bl i.v{bottom:0}
+.br{bottom:28px;right:28px} .br i.h{bottom:0;right:0}  .br i.v{bottom:0;right:0}
+
+/* header */
+.head{position:absolute; left:var(--M); right:var(--M); top:42px; height:132px;
+  display:flex; align-items:center; justify-content:space-between}
+.head img.camp{height:118px; width:auto; display:block}
+.head img.sics{height:138px; width:auto; display:block}
+.partner{display:flex; align-items:center; gap:18px}
+.partner .txt{text-align:right; line-height:1.3; font-weight:700; font-size:14px;
+  letter-spacing:.24em; color:var(--sea)}
+
+.rule{position:absolute; left:var(--M); right:var(--M); top:186px; height:6px;
+  border-top:3px solid var(--navy-800); border-bottom:1px solid var(--navy-800)}
+
+/* headline */
+.kick{position:absolute; left:var(--M); top:204px; font-weight:800; font-size:17px;
+  letter-spacing:.30em; color:var(--red)}
+.kick em{font-style:normal; color:var(--sea); padding:0 3px}
+
+h1{position:absolute; left:var(--M); top:220px; font-family:'BigShoulders',sans-serif;
+  font-weight:800; line-height:.80; color:var(--navy-800)}
+h1 span{display:block; font-size:142px}
+h1 .l2{margin-top:4px;
+  background-image:url("img/water_texture.jpg");
+  background-size:118% auto; background-position:44% 56%;
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  -webkit-text-stroke:3.5px var(--navy-800); paint-order:stroke fill}
+
+.sub{position:absolute; left:var(--M); top:454px; width:720px}
+.sub .rope{display:block; width:206px; height:18px; margin-bottom:16px}
+.sub p{font-weight:700; font-size:26px; line-height:1.12; color:var(--navy-700)}
+.sub p b{color:var(--navy-800)}
+.sub .p2{margin-top:9px; font-weight:500; font-size:21px; line-height:1.24; color:var(--sea)}
+
+/* date card */
+.date{position:absolute; right:var(--M); top:236px; z-index:8; width:352px;
+  background:var(--red); color:#FFF3E4; padding:20px 26px 22px;
+  transform:rotate(-1.5deg); box-shadow:0 14px 32px rgba(80,10,14,.26)}
+.date::before{content:""; position:absolute; inset:7px; border:1.5px solid rgba(255,243,228,.42)}
+.date .w{font-weight:800; font-size:16px; letter-spacing:.24em}
+.date .top{display:flex; align-items:baseline; gap:14px; margin-top:8px}
+.date .d{font-family:'BigShoulders',sans-serif; font-weight:900; font-size:100px;
+  line-height:.78; letter-spacing:-.01em}
+.date .m{font-family:'BigShoulders',sans-serif; font-weight:800; font-size:56px; line-height:.9}
+.date .h{margin-top:13px; padding-top:12px; border-top:3px solid #FFF3E4;
+  font-weight:800; font-size:26px; letter-spacing:.04em}
+
+/* water */
+.water{position:absolute; left:0; right:0; top:var(--WL); bottom:0;
+  background:linear-gradient(177deg,var(--navy-800) 0%,var(--navy-800) 22%,var(--navy-900) 100%)}
+.water::after{content:""; position:absolute; inset:0;
+  background-image:radial-gradient(circle at 50% 50%, rgba(166,223,236,.085) 1px, transparent 1.4px);
+  background-size:7px 7px}
+.paws{position:absolute; left:0; top:0; width:var(--W); height:var(--H);
+  z-index:1; opacity:.13; pointer-events:none; fill:var(--navy-800)}
+.wave{position:absolute; left:0; top:calc(var(--WL) - 58px); width:var(--W); height:62px; z-index:2}
+
+/* hero */
+.hero{position:absolute; left:var(--M); top:calc(var(--WL) + 26px); width:1021px; height:400px;
+  z-index:4; overflow:hidden; border:5px solid var(--paper);
+  box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.hero img{width:100%; height:100%; object-fit:cover; object-position:50% 46%; display:block}
+.hero::after{content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(72% 82% at 44% 58%, transparent 40%, rgba(5,22,42,.44) 100%)}
+.hero .tag{position:absolute; left:0; top:0; z-index:2; padding:11px 18px; background:var(--red);
+  color:#fff; font-weight:800; font-size:17px; letter-spacing:.18em}
+
+/* overlapping card: the demo in the pool */
+.card{position:absolute; right:var(--M); top:calc(var(--WL) + 340px); width:314px; z-index:9;
+  border:5px solid var(--paper); transform:rotate(-2.2deg);
+  box-shadow:0 16px 36px rgba(0,0,0,.5); overflow:hidden}
+.card img{display:block; width:100%; height:156px; object-fit:cover; object-position:50% 42%}
+.card::after{content:""; position:absolute; left:0; right:0; top:0; height:156px; pointer-events:none;
+  background:radial-gradient(80% 90% at 50% 45%, transparent 45%, rgba(5,22,42,.30) 100%)}
+.card .cp{padding:7px 12px 8px; background:var(--paper); color:#3B4652;
+  font-weight:600; font-size:13px; letter-spacing:.03em}
+
+/* lead */
+.lead{position:absolute; left:var(--M); top:calc(var(--WL) + 456px); width:686px; z-index:6;
+  color:#E6F1F8; font-size:28px; line-height:1.42}
+.lead b{color:#fff; font-weight:700}
+.lead .hl{color:var(--yellow); font-weight:700}
+
+/* work of the dog */
+.kit{position:absolute; left:var(--M); right:var(--M); top:calc(var(--WL) + 570px); z-index:6}
+.kit h2{font-weight:800; font-size:21px; letter-spacing:.20em; color:var(--yellow)}
+.kit .row{margin-top:26px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+.kit .it{border-top:3px solid rgba(239,214,74,.45); padding-top:16px}
+.kit .n{font-family:'BigShoulders',sans-serif; font-weight:800; font-size:30px;
+  color:var(--red); line-height:1}
+.kit .n b{color:#F2565D; font-weight:800}
+.kit svg{display:block; margin:10px 0 14px; width:96px; height:96px}
+.kit .t{font-weight:800; font-size:22px; letter-spacing:.02em; color:#fff; line-height:1.14}
+
+/* venue strip */
+.venue{position:absolute; left:var(--M); right:var(--M); top:1430px; height:120px;
+  z-index:6; overflow:hidden; border:4px solid rgba(244,238,226,.9)}
+.venue img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  object-position:50% 66%}
+.venue .ov{position:absolute; inset:0;
+  background:linear-gradient(94deg, rgba(5,22,42,.95) 0%, rgba(5,22,42,.90) 58%,
+             rgba(5,22,42,.34) 80%, rgba(5,22,42,.06) 100%)}
+.venue .tx{position:absolute; left:30px; top:0; bottom:0; display:flex;
+  flex-direction:column; justify-content:center}
+.venue .lbl{font-weight:800; font-size:16px; letter-spacing:.24em; color:var(--cyan)}
+.venue .big{margin-top:7px; font-family:'BigShoulders',sans-serif; font-weight:800;
+  font-size:42px; line-height:.94; color:#fff}
+.venue .adr{margin-top:9px; font-size:22px; font-weight:500; color:#DCEAF3}
+.venue .adr i{font-style:normal; color:rgba(166,223,236,.72); letter-spacing:.06em}
+
+/* footer */
+.foot{position:absolute; left:0; right:0; bottom:0; height:88px; z-index:7;
+  background:var(--yellow); display:flex; align-items:center;
+  justify-content:center; padding:0 var(--M)}
+.foot .a{font-weight:800; font-size:22px; letter-spacing:.14em; color:var(--navy-800)}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="crn tl"><i class="h"></i><i class="v"></i></div>
+  <div class="crn tr"><i class="h"></i><i class="v"></i></div>
+  <div class="crn bl"><i class="h"></i><i class="v"></i></div>
+  <div class="crn br"><i class="h"></i><i class="v"></i></div>
+
+  <div class="head">
+    <img class="camp" src="img/logo_campus.png" alt="PoolTeam La Spezia ASD">
+    <div class="partner">
+      <div class="txt">IN COLLABORAZIONE<br>CON</div>
+      <img class="sics" src="img/logo_sics.png" alt="Scuola Italiana Cani Salvataggio">
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="kick">CAMPUS ESTIVO<em>/</em>POOLTEAM LA SPEZIA ASD<em>/</em>2026</div>
+
+  <h1>
+    <span class="l1">CANI DA</span>
+    <span class="l2">SALVATAGGIO</span>
+  </h1>
+
+  <div class="sub">
+    <svg class="rope" viewBox="0 0 172 15" xmlns="http://www.w3.org/2000/svg">
+    <defs><clipPath id="rp"><rect x="0" y="0" width="172" height="15" rx="7.5"/></clipPath></defs>
+    <rect x="0" y="0" width="172" height="15" rx="7.5" fill="#EFD64A"/>
+    <g clip-path="url(#rp)" stroke="#C4A415" stroke-width="2.3" stroke-linecap="round"><path d="M-16,18 L-3,-3"/><path d="M-5,18 L8,-3"/><path d="M6,18 L19,-3"/><path d="M17,18 L30,-3"/><path d="M28,18 L41,-3"/><path d="M39,18 L52,-3"/><path d="M50,18 L63,-3"/><path d="M61,18 L74,-3"/><path d="M72,18 L85,-3"/><path d="M83,18 L96,-3"/><path d="M94,18 L107,-3"/><path d="M105,18 L118,-3"/><path d="M116,18 L129,-3"/><path d="M127,18 L140,-3"/><path d="M138,18 L151,-3"/><path d="M149,18 L162,-3"/><path d="M160,18 L173,-3"/><path d="M171,18 L184,-3"/></g>
+    <rect x="1" y="1" width="170" height="13" rx="6.5" fill="none" stroke="#A98D0B" stroke-width="1.7"/>
+  </svg>
+    <p>Dimostrazione della <b>Scuola Italiana Cani&nbsp;Salvataggio</b></p>
+    <div class="p2">cani bagnino e conduttori al lavoro, in vasca</div>
+  </div>
+
+  <div class="date">
+    <div class="w">LUNEDÌ</div>
+    <div class="top"><div class="d">7</div><div class="m">SETTEMBRE</div></div>
+    <div class="h">ORE 10:00</div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1169 62" preserveAspectRatio="none">
+    <path d="M0,62 V36 C 96,13 196,11 306,28 C 424,47 524,49 644,26 C 762,4 882,6 1002,27
+             C 1072,40 1122,42 1169,34 V62 Z" fill="#0A2542"/>
+    <path d="M0,32 C 96,9 196,7 306,24 C 424,43 524,45 644,22 C 762,0 882,2 1002,23
+             C 1072,36 1122,38 1169,30" fill="none" stroke="#5DC2DA" stroke-width="2.6"
+             opacity=".6" stroke-linecap="round"/>
+    <g fill="#A6DFEC" opacity=".48">
+      <circle cx="188" cy="18" r="3.2"/><circle cx="214" cy="9" r="1.9"/>
+      <circle cx="726" cy="12" r="2.8"/><circle cx="752" cy="5" r="1.7"/>
+      <circle cx="946" cy="15" r="2.2"/>
+    </g>
+  </svg>
+
+  <svg class="paws" viewBox="0 0 1169 1653" xmlns="http://www.w3.org/2000/svg"><g transform="translate(1074,448) rotate(198) scale(0.7)"><g><ellipse cx="0" cy="6" rx="15" ry="12.5"/><ellipse cx="-16" cy="-9" rx="6" ry="8" transform="rotate(-18 -16 -9)"/><ellipse cx="-6" cy="-16" rx="6" ry="8.5" transform="rotate(-6 -6 -16)"/><ellipse cx="6" cy="-16" rx="6" ry="8.5" transform="rotate(6 6 -16)"/><ellipse cx="16" cy="-9" rx="6" ry="8" transform="rotate(18 16 -9)"/></g></g><g transform="translate(1020,468) rotate(208) scale(0.62)"><g><ellipse cx="0" cy="6" rx="15" ry="12.5"/><ellipse cx="-16" cy="-9" rx="6" ry="8" transform="rotate(-18 -16 -9)"/><ellipse cx="-6" cy="-16" rx="6" ry="8.5" transform="rotate(-6 -6 -16)"/><ellipse cx="6" cy="-16" rx="6" ry="8.5" transform="rotate(6 6 -16)"/><ellipse cx="16" cy="-9" rx="6" ry="8" transform="rotate(18 16 -9)"/></g></g><g transform="translate(968,488) rotate(200) scale(0.66)"><g><ellipse cx="0" cy="6" rx="15" ry="12.5"/><ellipse cx="-16" cy="-9" rx="6" ry="8" transform="rotate(-18 -16 -9)"/><ellipse cx="-6" cy="-16" rx="6" ry="8.5" transform="rotate(-6 -6 -16)"/><ellipse cx="6" cy="-16" rx="6" ry="8.5" transform="rotate(6 6 -16)"/><ellipse cx="16" cy="-9" rx="6" ry="8" transform="rotate(18 16 -9)"/></g></g><g transform="translate(914,508) rotate(212) scale(0.58)"><g><ellipse cx="0" cy="6" rx="15" ry="12.5"/><ellipse cx="-16" cy="-9" rx="6" ry="8" transform="rotate(-18 -16 -9)"/><ellipse cx="-6" cy="-16" rx="6" ry="8.5" transform="rotate(-6 -6 -16)"/><ellipse cx="6" cy="-16" rx="6" ry="8.5" transform="rotate(6 6 -16)"/><ellipse cx="16" cy="-9" rx="6" ry="8" transform="rotate(18 16 -9)"/></g></g><g transform="translate(862,526) rotate(202) scale(0.62)"><g><ellipse cx="0" cy="6" rx="15" ry="12.5"/><ellipse cx="-16" cy="-9" rx="6" ry="8" transform="rotate(-18 -16 -9)"/><ellipse cx="-6" cy="-16" rx="6" ry="8.5" transform="rotate(-6 -6 -16)"/><ellipse cx="6" cy="-16" rx="6" ry="8.5" transform="rotate(6 6 -16)"/><ellipse cx="16" cy="-9" rx="6" ry="8" transform="rotate(18 16 -9)"/></g></g><g transform="translate(812,546) rotate(210) scale(0.54)"><g><ellipse cx="0" cy="6" rx="15" ry="12.5"/><ellipse cx="-16" cy="-9" rx="6" ry="8" transform="rotate(-18 -16 -9)"/><ellipse cx="-6" cy="-16" rx="6" ry="8.5" transform="rotate(-6 -6 -16)"/><ellipse cx="6" cy="-16" rx="6" ry="8.5" transform="rotate(6 6 -16)"/><ellipse cx="16" cy="-9" rx="6" ry="8" transform="rotate(18 16 -9)"/></g></g></svg>
+
+  <div class="water"></div>
+
+  <figure class="hero">
+    <img src="img/hero_dog.jpg" alt="Cane da salvataggio con l'imbrago SICS">
+    <div class="tag">CANI BAGNINO</div>
+  </figure>
+
+  <figure class="card">
+    <img src="img/card_group.jpg" alt="Dimostrazione in piscina con il pattino di salvataggio">
+    <figcaption class="cp">Una dimostrazione SICS in vasca</figcaption>
+  </figure>
+
+  <p class="lead">
+    Cani e conduttori mostreranno ai ragazzi del Campus
+    <b>come si porta soccorso in acqua</b>.
+  </p>
+
+  <section class="kit">
+    <h2>IL LAVORO DEL CANE DA SALVATAGGIO</h2>
+    <div class="row"><div class="it"><div class="n">01</div><svg viewBox="0 0 100 100" fill="none" stroke="#FFF3E4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M26,30 C26,19 37,12 50,12 C63,12 74,19 74,30 L74,46
+           C74,63 63,74 50,74 C37,74 26,63 26,46 Z"/>
+  <path d="M26,27 C15,22 7,31 8,45 C9,58 17,65 26,61"/>
+  <path d="M74,27 C85,22 93,31 92,45 C91,58 83,65 74,61"/>
+  <path d="M37,53 C37,47 63,47 63,53 C63,65 57,72 50,72 C43,72 37,65 37,53 Z"/>
+  <path d="M45,56 C45,52 55,52 55,56 C55,60 52,62 50,62 C48,62 45,60 45,56 Z"
+        fill="#FFF3E4" stroke="none"/>
+  <circle cx="39" cy="39" r="3.8" fill="#FFF3E4" stroke="none"/>
+  <circle cx="61" cy="39" r="3.8" fill="#FFF3E4" stroke="none"/>
+  <path d="M28,72 C36,83 64,83 72,72" stroke="#EFD64A"/>
+  <circle cx="50" cy="86" r="4.2" stroke="#EFD64A"/>
+</svg><div class="t">IL CANE BAGNINO</div></div>
+      <div class="it"><div class="n">02</div><svg viewBox="0 0 100 100" fill="none" stroke="#FFF3E4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M27,33 C28,17 37,8 50,8 C63,8 72,17 73,33"/>
+  <path d="M21,33 H79" stroke="#EFD64A" stroke-width="5"/>
+  <path d="M34,35 C34,50 41,58 50,58 C59,58 66,50 66,35"/>
+  <path d="M16,94 C16,71 31,60 50,60 C69,60 84,71 84,94"/>
+  <path d="M58,63 C67,70 70,78 68,84" stroke="#EFD64A"/>
+  <circle cx="66" cy="88" r="5.5" stroke="#EFD64A"/>
+</svg><div class="t">IL CONDUTTORE</div></div>
+      <div class="it"><div class="n">03</div><svg viewBox="0 0 100 100" fill="none" stroke="#FFF3E4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4,52 C18,38 38,32 58,32 L84,32 C93,32 97,40 97,52
+           C97,64 93,72 84,72 L58,72 C38,72 18,66 4,52 Z"/>
+  <path d="M72,38 V66 M58,52 H86" stroke="#F2565D" stroke-width="7"/>
+  <path d="M28,46 C28,39 39,39 39,46"/>
+  <path d="M45,42 C45,35 56,35 56,42"/>
+  <circle cx="14" cy="52" r="3.4" stroke="#EFD64A" stroke-width="3"/>
+</svg><div class="t">IL PATTINO</div></div>
+      <div class="it"><div class="n">04</div><svg viewBox="0 0 100 100" fill="none" stroke="#FFF3E4" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M34,13 C34,4 66,4 66,13" stroke="#EFD64A" stroke-width="5"/>
+  <path d="M38,15 L30,30 M62,15 L70,30" stroke="#EFD64A"/>
+  <path d="M24,32 C24,25 76,25 76,32 L80,64 C80,81 67,93 50,93
+           C33,93 20,81 20,64 Z"/>
+  <path d="M22,48 H78" stroke="#EFD64A"/>
+  <path d="M25,68 H75" stroke="#EFD64A"/>
+  <rect x="42" y="60" width="16" height="13" rx="3" stroke="#F2565D" stroke-width="4"/>
+</svg><div class="t">L'IMBRAGO</div></div></div>
+  </section>
+
+  <section class="venue">
+    <img src="img/pool_strip.jpg" alt="La piscina del Circolo">
+    <div class="ov"></div>
+    <div class="tx">
+      <div class="lbl">DOVE</div>
+      <div class="big">CIRCOLO SOTTUFFICIALI MARINA MILITARE</div>
+      <div class="adr">Piscina del Circolo · La Spezia — <i>indirizzo · · · · · · · ·</i></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="a">INIZIATIVA A CARATTERE DIMOSTRATIVO</div>
+  </div>
+
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+</body>
+</html>
